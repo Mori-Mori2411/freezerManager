@@ -32,7 +32,7 @@ export function toast(message) {
 }
 
 /**
- * 画面の下から出る小窓。buttons の submit が true のものだけ入力を検査する。
+ * 画面の下から出る小窓。buttons の skipCheck が true のものは入力を検査しない。
  * onsubmit(value) が終わったら閉じ、失敗したら理由を出して開いたままにする。
  */
 export function sheet({ title, body = [], buttons, onsubmit }) {
@@ -42,7 +42,8 @@ export function sheet({ title, body = [], buttons, onsubmit }) {
     body,
     error,
     h('div', { class: 'sheet-actions' },
-      buttons.map(({ label, value, primary }) => h('button', { type: 'submit', value, class: primary ? 'primary' : '' }, label)),
+      buttons.map(({ label, value, primary, danger, skipCheck }) =>
+        h('button', { type: 'submit', value, formnovalidate: skipCheck, class: primary ? 'primary' : danger ? 'danger' : '' }, label)),
       button('やめる', () => dialog.close(), { class: 'quiet' })));
   const dialog = h('dialog', { 'aria-labelledby': 'sheet-title' }, form);
   let busy = false;

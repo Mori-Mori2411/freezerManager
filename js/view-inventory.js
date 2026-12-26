@@ -90,6 +90,18 @@ export async function render(root, { goTo }) {
     });
   };
 
+  const removeSheet = (food, stock) =>
+    sheet({
+      title: `${food.name}を削除`,
+      body: [h('p', {}, `${formatDate(stock.purchasedOn)} 購入の ${inv.quantityLabel(stock.quantity, stock.unit)} を消します。履歴には残らず、元に戻せません。`)],
+      buttons: [{ label: '削除する', danger: true }],
+      onsubmit: async () => {
+        await inv.remove(stock.id);
+        toast(`${food.name}を削除しました`);
+        await refresh();
+      },
+    });
+
   const editSheet = (food, stock) => {
     const quantity = inv.isLevel(stock)
       ? h('select', { value: stock.quantity }, options(inv.LEVELS))
@@ -106,8 +118,16 @@ export async function render(root, { goTo }) {
         h('p', { class: 'hint' }, '保存場所だけを変えると、期限は目安日数から計算し直します。'),
         field('メモ', memo),
       ],
-      buttons: [{ label: '保存する', primary: true }],
-      onsubmit: async () => {
+      buttons: [
+        { label: '保存する', value: 'save', primary: true },
+        { label: '間違えて登録したので削除', value: 'remove', danger: true, skipCheck: true },
+      ],
+      onsubmit: async (choice) => {
+        if (choice === 'remove') {
+          // この小窓が閉じてから、確認の小窓を開く。
+          setTimeout(() => removeSheet(food, stock));
+          return;
+        }
         await inv.edit(stock.id, {
           quantity: inv.isLevel(stock) ? quantity.value : quantity.valueAsNumber,
           storage: place.value,

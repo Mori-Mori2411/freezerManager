@@ -57,6 +57,7 @@ button:active { background: #e8f0f2; }
 button:disabled { opacity: .6; cursor: default; }
 button.primary { background: var(--door); border-color: var(--door); color: #fff; font-weight: 600; }
 button.primary:active { background: #0c4253; }
+button.danger { border-color: #a81d12; color: #a81d12; }
 button.quiet { background: none; border-color: transparent; color: var(--ink-soft); }
 button.wide { width: 100%; margin-top: 12px; }
 :focus-visible { outline: 3px solid #1f8fb0; outline-offset: 2px; }
@@ -78,6 +79,12 @@ select:disabled { opacity: 1; background: #eef3f4; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 .panel { background: var(--shelf); border-radius: 10px; padding: 4px 16px 16px; }
+.panel + .panel { margin-top: 20px; }
+.panel h2 { margin-top: 12px; }
+.dictionary li + li { border-top: 1px solid var(--line); }
+.dictionary button { width: 100%; padding: 10px 0; border: 0; border-radius: 0; text-align: left; overflow-wrap: anywhere; }
+.dictionary small { display: block; font-size: 13px; color: var(--ink-soft); }
+.days-title { margin-top: 12px; font-size: 14px; font-weight: 600; }
 .draft { margin-bottom: 16px; padding-bottom: 6px; }
 .new-food { margin: 16px 0 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); min-width: 0; }
 .new-food legend { float: left; width: 100%; padding: 0; font-weight: 600; }

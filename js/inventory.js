@@ -202,6 +202,9 @@ export const edit = (id, changes) =>
     await tx.put('stocks', applyEdit(stock, food, changes, today()));
   });
 
+/** 間違えて登録した行を消す。履歴には残さない。 */
+export const remove = (id) => db.write(['stocks'], (tx) => tx.delete('stocks', id));
+
 /** 確認画面の内容をまとめて登録する。新しい食材は辞書にも足す。 */
 export const register = (entries) =>
   db.write(['foods', 'stocks'], async (tx) => {

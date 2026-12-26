@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as inv from '../js/inventory.js';
-import { findFood, withAlias } from '../js/dictionary.js';
+import { findConflict, findFood, parseAliases, withAlias } from '../js/dictionary.js';
 import { AiError, parseEstimates } from '../js/ai.js';
 import { nextId } from '../js/db.js';
 
@@ -113,4 +113,15 @@ test('Geminiの返事は番号で対応させ、おかしな日数は捨てる',
     { days: { fridge: 5, freezer: null, room: null, thawed: null }, tips: 'コツ', storage: 'fridge' },
   ]);
   assert.throws(() => parseEstimates('こわれた返事', 1), AiError);
+});
+
+test('別名は区切って読み、名前との重複を除く', () => {
+  assert.deepEqual(parseAliases('ﾄﾘﾓﾓ、若鶏, 若鶏 、、とり', '鶏もも肉'), ['ﾄﾘﾓﾓ', '若鶏', 'とり']);
+  assert.deepEqual(parseAliases('たまご', 'タマゴ'), []);
+});
+
+test('ほかの食材と同じ名前や別名は見つけ、自分自身とはぶつからない', () => {
+  const egg = { ...food, id: 'food_002', name: '卵', aliases: [] };
+  assert.equal(findConflict([food, egg], food), null);
+  assert.equal(findConflict([food, egg], { ...egg, aliases: ['とりもも'] }).food, food);
 });
