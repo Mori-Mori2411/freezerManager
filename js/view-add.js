@@ -1,13 +1,10 @@
 // 追加画面（手入力）と確認画面。
 import * as inv from './inventory.js';
 import { AiError, estimateFoods } from './ai.js';
-import { DAY_KEYS, EMPTY_DAYS, findFood } from './dictionary.js';
+import { DAY_KEYS, DAY_LABELS, EMPTY_DAYS, findFood, MODES } from './dictionary.js';
 import { loadSettings } from './settings.js';
 import { button, field, h, options, toast } from './ui.js';
 import { showStorage } from './view-inventory.js';
-
-const MODES = { number: '数で持つ', level: '多い・半分・少ない' };
-const DAY_LABELS = { fridge: '冷蔵', freezer: '冷凍', room: '常温', thawed: '解凍後' };
 
 // 確認画面の内容。タブを切り替えても消えないように、ここに持つ。
 let drafts = [];
